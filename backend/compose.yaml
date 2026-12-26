@@ -1,0 +1,22 @@
+name: running-club
+
+services:
+  postgres:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: running_club
+      POSTGRES_USER: running_club
+      POSTGRES_PASSWORD: running_club
+    ports:
+      # Only reachable from this machine.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
