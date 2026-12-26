@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: backend
+
+  # Local database, started with: docker compose up -d
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/running_club}
+    username: ${DB_USERNAME:running_club}
+    password: ${DB_PASSWORD:running_club}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+  mvc:
+    problemdetails:
+      enabled: true
