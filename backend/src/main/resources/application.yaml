@@ -27,6 +27,8 @@ springdoc:
   override-with-generic-response: false
   # Indente le JSON de /v3/api-docs pour le rendre lisible
   writer-with-default-pretty-printer: true
+  # Trie les clés JSON par ordre alphabétique dans /v3/api-docs
+  writer-with-order-by-keys: true
   swagger-ui:
     # Trie les endpoints par verbe HTTP dans chaque groupe (DELETE, GET, PATCH, POST, PUT)
     operations-sorter: method

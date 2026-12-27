@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "generate:api": "tsx codegen/rtk-query.codegen.ts",
+    "fetch:api": "curl --fail --silent --show-error http://localhost:8080/v3/api-docs -o codegen/run-api/api-docs.json",
+    "update:api": "npm run fetch:api && npm run generate:api"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -24,11 +27,13 @@
     "yup": "^1.7.1"
   },
   "devDependencies": {
+    "@rtk-query/codegen-openapi": "^2.2.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "oxlint": "^1.99.0",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   }

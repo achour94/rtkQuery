@@ -5,7 +5,7 @@ import TextField from "@mui/material/TextField";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
-import type { RunDto, RunRequest } from "../../services/run.types.ts";
+import type { RunDto, RunRequest } from "../../services/run-api/index.ts";
 
 // Same rules as RunRequest in the backend.
 const runSchema = yup.object({

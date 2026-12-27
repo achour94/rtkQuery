@@ -23,8 +23,9 @@ import {
   useDeleteRunMutation,
   useGetRunsQuery,
   useUpdateRunMutation,
-} from "../../services/run-api.ts";
-import type { RunDto, RunRequest } from "../../services/run.types.ts";
+  type RunDto,
+  type RunRequest,
+} from "../../services/run-api/index.ts";
 import { RunForm } from "./RunForm.tsx";
 import { RunCounter } from "./RunCounter.tsx";
 import { Grid } from "@mui/material";
