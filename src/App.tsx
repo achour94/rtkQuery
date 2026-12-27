@@ -1,14 +1,7 @@
-import Container from '@mui/material/Container'
-import Typography from '@mui/material/Typography'
+import { RunsPage } from "./features/runs/RunsPage.tsx";
 
 function App() {
-  return (
-    <Container sx={{ py: 4 }}>
-      <Typography variant="h4" component="h1">
-        RTK Query
-      </Typography>
-    </Container>
-  )
+  return <RunsPage />;
 }
 
-export default App
+export default App;
