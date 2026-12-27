@@ -1,0 +1,311 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "Running Club API",
+    "description" : "API for managing the runs of a running club.",
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:8080",
+    "description" : "Generated server url"
+  } ],
+  "tags" : [ {
+    "name" : "Runs",
+    "description" : "Manage the runs of the club"
+  } ],
+  "paths" : {
+    "/api/runs/{id}" : {
+      "get" : {
+        "tags" : [ "Runs" ],
+        "summary" : "Get a run by id",
+        "operationId" : "getRun",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Run found",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Run not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Runs" ],
+        "summary" : "Replace all the fields of a run",
+        "operationId" : "updateRun",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Run updated",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Invalid request",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Run not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Runs" ],
+        "summary" : "Delete a run",
+        "operationId" : "deleteRun",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "Run deleted"
+          },
+          "404" : {
+            "description" : "Run not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs" : {
+      "get" : {
+        "tags" : [ "Runs" ],
+        "summary" : "List all runs, sorted by start time",
+        "operationId" : "getRuns",
+        "responses" : {
+          "200" : {
+            "description" : "List of runs",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RunDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Runs" ],
+        "summary" : "Create a run",
+        "operationId" : "createRun",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Run created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Invalid request",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "RunRequest" : {
+        "type" : "object",
+        "description" : "Data used to create or replace a run",
+        "properties" : {
+          "title" : {
+            "type" : "string",
+            "description" : "Name of the run",
+            "example" : "Sunday long run",
+            "maxLength" : 150,
+            "minLength" : 0
+          },
+          "startTime" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Start date and time, with its UTC offset",
+            "example" : "2027-01-10T09:00:00+01:00"
+          },
+          "location" : {
+            "type" : "string",
+            "description" : "Meeting point",
+            "example" : "Central Park, main entrance",
+            "maxLength" : 255,
+            "minLength" : 0
+          },
+          "distanceKm" : {
+            "type" : "number",
+            "description" : "Distance in kilometers, up to 999.99 with at most 2 decimals",
+            "example" : 10.5,
+            "exclusiveMinimum" : 0
+          },
+          "maxParticipants" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "Maximum number of participants",
+            "example" : 20,
+            "exclusiveMinimum" : 0
+          }
+        },
+        "required" : [ "distanceKm", "location", "maxParticipants", "startTime", "title" ]
+      },
+      "ProblemDetail" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "detail" : {
+            "type" : "string"
+          },
+          "instance" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "properties" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          }
+        }
+      },
+      "RunDto" : {
+        "type" : "object",
+        "description" : "A run organized by the club",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid",
+            "description" : "Generated identifier",
+            "example" : "b40e4a93-f41d-4d19-a42f-cb2c81311e1c"
+          },
+          "title" : {
+            "type" : "string",
+            "description" : "Name of the run",
+            "example" : "Sunday long run"
+          },
+          "startTime" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Start date and time, in UTC",
+            "example" : "2027-01-10T08:00:00Z"
+          },
+          "location" : {
+            "type" : "string",
+            "description" : "Meeting point",
+            "example" : "Central Park, main entrance"
+          },
+          "distanceKm" : {
+            "type" : "number",
+            "description" : "Distance in kilometers",
+            "example" : 10.5
+          },
+          "maxParticipants" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "Maximum number of participants",
+            "example" : 20
+          }
+        },
+        "required" : [ "distanceKm", "id", "location", "maxParticipants", "startTime", "title" ]
+      }
+    }
+  }
+}

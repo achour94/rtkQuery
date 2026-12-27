@@ -9,10 +9,24 @@ spring:
     password: ${DB_PASSWORD:running_club}
 
   jpa:
+    # Ferme la session Hibernate à la fin du service (@Transactional), pas à la fin de la requête HTTP
     open-in-view: false
     hibernate:
       ddl-auto: validate
 
   mvc:
     problemdetails:
+      # Renvoie les erreurs Spring MVC au format JSON standard (RFC 9457)
       enabled: true
+
+# Config de la doc OpenAPI / Swagger (à la racine, pas sous spring:)
+springdoc:
+  # Ne documente que les URL qui commencent par /api/
+  paths-to-match: /api/**
+  # N'ajoute pas automatiquement les erreurs des @ControllerAdvice à chaque endpoint
+  override-with-generic-response: false
+  # Indente le JSON de /v3/api-docs pour le rendre lisible
+  writer-with-default-pretty-printer: true
+  swagger-ui:
+    # Trie les endpoints par verbe HTTP dans chaque groupe (DELETE, GET, PATCH, POST, PUT)
+    operations-sorter: method
