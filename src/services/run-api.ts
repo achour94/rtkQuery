@@ -5,10 +5,18 @@ export const runApi = api.injectEndpoints({
   endpoints: (build) => ({
     getRuns: build.query<RunDto[], void>({
       query: () => "/api/runs",
+      providesTags: (result) => [
+        { type: "Run", id: "LIST" },
+        ...(result ?? []).map(({ id }) => ({
+          type: "Run" as const,
+          id,
+        })),
+      ],
     }),
 
     getRun: build.query<RunDto, { id: string }>({
       query: ({ id }) => `/api/runs/${id}`,
+      providesTags: (_result, _error, { id }) => [{ type: "Run", id }],
     }),
 
     createRun: build.mutation<RunDto, { runRequest: RunRequest }>({
@@ -17,6 +25,8 @@ export const runApi = api.injectEndpoints({
         method: "POST",
         body: runRequest,
       }),
+      invalidatesTags: (_result, error) =>
+        error ? [] : [{ type: "Run", id: "LIST" }],
     }),
 
     updateRun: build.mutation<RunDto, { id: string; runRequest: RunRequest }>({
@@ -25,6 +35,13 @@ export const runApi = api.injectEndpoints({
         method: "PUT",
         body: runRequest,
       }),
+      invalidatesTags: (_result, error, { id }) =>
+        error
+          ? []
+          : [
+              { type: "Run", id },
+              { type: "Run", id: "LIST" },
+            ],
     }),
 
     deleteRun: build.mutation<void, { id: string }>({
@@ -32,6 +49,13 @@ export const runApi = api.injectEndpoints({
         url: `/api/runs/${id}`,
         method: "DELETE",
       }),
+      invalidatesTags: (_result, error, { id }) =>
+        error
+          ? []
+          : [
+              { type: "Run", id },
+              { type: "Run", id: "LIST" },
+            ],
     }),
   }),
 

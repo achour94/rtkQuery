@@ -26,6 +26,8 @@ import {
 } from "../../services/run-api.ts";
 import type { RunDto, RunRequest } from "../../services/run.types.ts";
 import { RunForm } from "./RunForm.tsx";
+import { RunCounter } from "./RunCounter.tsx";
+import { Grid } from "@mui/material";
 
 const dateFormat = new Intl.DateTimeFormat(undefined, {
   dateStyle: "medium",
@@ -61,8 +63,8 @@ export function RunsPage() {
   const closeDeleteDialog = () =>
     setDeleteDialog((current) => ({ ...current, open: false }));
 
-  // The list is reloaded by hand after each change. Cache tags will replace
-  // these refetch() calls in step 4.
+  // No refetch() after a change: the mutations invalidate the "Run" tags, so
+  // RTK Query reloads the list by itself.
   const handleSave = async (runRequest: RunRequest) => {
     if (formDialog.run) {
       await updateRun({ id: formDialog.run.id, runRequest }).unwrap();
@@ -70,7 +72,6 @@ export function RunsPage() {
       await createRun({ runRequest }).unwrap();
     }
     closeFormDialog();
-    refetch();
   };
 
   const handleDelete = async () => {
@@ -81,7 +82,6 @@ export function RunsPage() {
     if (error) return;
 
     closeDeleteDialog();
-    refetch();
   };
 
   const openDeleteDialog = (run: RunDto) => {
@@ -169,6 +169,9 @@ export function RunsPage() {
           </Paper>
         )}
       </Stack>
+      <Grid container sx={{ mt: 3 }}>
+        <RunCounter />
+      </Grid>
 
       <Dialog
         open={formDialog.open}
