@@ -1,6 +1,6 @@
 import { memo } from "react";
 import Typography from "@mui/material/Typography";
-import { useGetRunsQuery } from "../../services/run-api.ts";
+import { useGetRunsQuery } from "../../services/run-api/index.ts";
 
 export const RunCounter = memo(function RunCounter() {
   const { count } = useGetRunsQuery(undefined, {
