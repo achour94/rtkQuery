@@ -18,5 +18,24 @@ services:
       timeout: 3s
       retries: 10
 
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq # Nom du conteneur, utilisé par Spring pour se connecter à RabbitMQ
+    environment:
+      RABBITMQ_DEFAULT_USER: running_club # Nom d'utilisateur par défaut pour RabbitMQ
+      RABBITMQ_DEFAULT_PASS: running_club # Mot de passe par défaut pour RabbitMQ
+    ports:
+      # Only reachable from this machine.
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
 volumes:
   postgres-data:
+  rabbitmq-data:
