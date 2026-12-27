@@ -8,6 +8,15 @@ spring:
     username: ${DB_USERNAME:running_club}
     password: ${DB_PASSWORD:running_club}
 
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:running_club}
+    password: ${RABBITMQ_PASSWORD:running_club}
+
+    listener:
+      simple:
+        acknowledge-mode: auto # Les messages sont automatiquement accusés après traitement, ce qui est approprié pour les tâches idempotentes.
   jpa:
     # Ferme la session Hibernate à la fin du service (@Transactional), pas à la fin de la requête HTTP
     open-in-view: false

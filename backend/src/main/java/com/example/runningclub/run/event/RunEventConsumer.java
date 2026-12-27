@@ -1,0 +1,24 @@
+package com.example.runningclub.run.event;
+
+import com.example.runningclub.config.RabbitMqConfig;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.stereotype.Component;
+
+@Slf4j
+@Component
+public class RunEventConsumer {
+
+    @RabbitListener(
+            queues = RabbitMqConfig.RUN_NOTIFICATION_QUEUE
+    )
+    public void consume(RunChangedEvent event) {
+
+        log.info(
+                "Run event received: eventId={}, type={}, runId={}",
+                event.eventId(),
+                event.type(),
+                event.runId()
+        );
+    }
+}
